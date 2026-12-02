@@ -1,0 +1,120 @@
+body:has(.agenda-page) { background: light-dark(#f8f6f0, #161c18); }
+
+.agenda-page { font-family: var(--font-heading-ui); }
+.agenda-page h1 { color: var(--color-deep); font-size: clamp(1.75rem, 5.4vw, 2.45rem); }
+.agenda-page .page-title-row .household-tag { color: var(--color-muted); }
+.agenda-page :is(.week-panel, .agenda-budget, .utility-card, .lookahead-card, .empty-state, .agenda-add) {
+  background: var(--raised-surface);
+  border: 1px solid light-dark(#eae7df, #3c4c42);
+  border-radius: 16px;
+  box-shadow: 0 2px 8px #0000000a;
+}
+.agenda-page .period-control .icon-button {
+  background: var(--neutral-surface);
+  transition: background-color var(--motion-micro), transform var(--motion-micro) var(--motion-spring);
+}
+.agenda-page .period-control .icon-button:hover:not(:disabled) { background: var(--color-selected); }
+.agenda-page .period-control .icon-button:active:not(:disabled) { transform: scale(.94); }
+
+.agenda-page .week-strip { overflow: hidden; padding: 3px; margin-inline: -3px; }
+.agenda-page .week-days { --day-gap: 6px; position: relative; gap: var(--day-gap); }
+.agenda-page .week-days button {
+  position: relative;
+  min-height: 62px;
+  background: light-dark(#f5f2eb, #29352e);
+  transition: background-color var(--motion-micro), color var(--motion-micro);
+}
+.agenda-page .week-days button[aria-current=date] {
+  background: light-dark(#fceee7, #493128);
+  color: light-dark(#8c3d24, #ffc0a4);
+}
+.agenda-page .week-days button[aria-pressed=true] { background-color: transparent; color: var(--color-deep); }
+.agenda-page .week-days button[aria-current=date][aria-pressed=true] { color: light-dark(#8c3d24, #ffc0a4); }
+.agenda-page .week-days button > :not(.sr-only) { position: relative; z-index: 2; }
+.agenda-page .week-days button:focus-visible { z-index: 3; }
+.week-highlight {
+  position: absolute;
+  inset-block: 0;
+  left: calc(var(--day-index) * ((100% + var(--day-gap)) / 7));
+  width: calc((100% - 6 * var(--day-gap)) / 7);
+  border-radius: 11px;
+  background: var(--color-selected);
+  border: 1px solid var(--color-forest);
+  opacity: 0;
+  z-index: 1;
+  pointer-events: none;
+  transition: left var(--motion-card) var(--motion-spring), opacity var(--motion-micro);
+}
+.week-highlight[data-visible=true] { opacity: 1; }
+.week-days:has(button[aria-current=date][aria-pressed=true]) .week-highlight,
+.week-days:has(button[aria-current=date]):not(:has(button[aria-pressed=true])) .week-highlight {
+  background-color: light-dark(#fceee7, #493128);
+  border-color: light-dark(#cf9c82, #ac795f);
+}
+.week-days:has(button[aria-current=date]):not(:has(button[aria-pressed=true])) button[aria-current=date],
+.week-days button[aria-current=date][aria-pressed=true] { background-color: transparent; }
+.week-days i { width: 6px; height: 6px; }
+.week-days .has-event { background: light-dark(#a65c21, #efac69); }
+.week-days [aria-current=date] .has-event { background: var(--color-peach-ink); }
+.week-forward { --week-offset: 100%; }
+.week-backward { --week-offset: -100%; }
+.week-days:is(.week-forward, .week-backward) { animation: timeline-week var(--motion-card) var(--motion-spring) both; }
+
+.agenda-page .agenda-budget .tracker-icon { background: light-dark(#fdf3e7, #45351f); color: light-dark(#9a5b18, #ffda9d); }
+.agenda-page .agenda-budget .budget-amount { font-size: 1.625rem; color: var(--color-ink); }
+.agenda-page .agenda-budget > p { color: var(--color-muted); }
+.agenda-page .budget-track { height: 8px; overflow: hidden; border-radius: 999px; background: var(--neutral-surface); margin-block: 10px; }
+.agenda-page .split-progress {
+  margin: 0;
+  background: #e5a15b;
+  transform-origin: left center;
+  animation: timeline-budget 600ms var(--motion-spring);
+}
+.agenda-page .split-progress span {
+  background: light-dark(#1a3d2f, #85bf9f);
+  transition: width 600ms var(--motion-spring);
+}
+.budget-legend .orange { background: light-dark(#faf0e4, #45351f); color: light-dark(#8c531b, #ffda9d); }
+.budget-legend .status-pill::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  margin-inline-end: 5px;
+}
+
+.agenda-page .utility-card { padding-block: 14px; }
+.agenda-page .utility-urgent { border-inline-start: 4px solid #e5a15b; }
+.agenda-page .utility-urgent.is-overdue { border-inline-start-color: #e26d5c; }
+.agenda-page .utility-card .row-content > strong { font-size: 1rem; }
+.agenda-page .utility-card .orange { background: var(--color-amber-bg); color: var(--color-amber-ink); }
+.agenda-page .utility-card :is(.urgent-amount, .row-end) { font-variant-numeric: tabular-nums; }
+.agenda-page .utility-card .quick-check {
+  width: 36px;
+  min-height: 36px;
+  border-radius: 11px;
+  transition: background-color var(--motion-micro), transform var(--motion-micro) var(--motion-spring);
+}
+.agenda-page .utility-card .quick-check:hover:not(:disabled) { background: var(--color-selected); color: var(--color-forest); }
+.agenda-page .utility-card .quick-check:active:not(:disabled) { transform: scale(.9); }
+.agenda-page .lookahead-card, .agenda-page .agenda-add {
+  transition: transform var(--motion-micro) var(--motion-spring), background-color var(--motion-micro), border-color var(--motion-micro);
+}
+.agenda-page .lookahead-card:hover { border-color: var(--color-forest); }
+.agenda-page .agenda-add { min-height: 48px; }
+.agenda-page .agenda-add:hover { background-color: var(--color-selected); }
+.agenda-page .agenda-add:active { transform: scale(.99); }
+
+@media (hover: hover) {
+  .agenda-page .lookahead-card:hover { transform: translateY(-2px); }
+}
+@media (max-width: 360px) {
+  .agenda-page .week-days { --day-gap: 4px; }
+}
+@keyframes timeline-week { from { transform: translateX(var(--week-offset)); } to { transform: translateX(0); } }
+@keyframes timeline-budget { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .agenda-page *, .agenda-page *::before { animation: none !important; transition: none !important; transform: none !important; }
+}

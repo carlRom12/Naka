@@ -1,0 +1,185 @@
+:root {
+  --motion-micro: 150ms;
+  --motion-card: 300ms;
+  --motion-dialog: 350ms;
+  --motion-spring: cubic-bezier(.16, 1, .3, 1);
+  --motion-standard: cubic-bezier(.4, 0, .2, 1);
+}
+
+body:has(.dashboard-main) { background: #f8f6f0; }
+
+.dashboard-main .budget-card,
+.dashboard-main .utility-card,
+.dashboard-main .activity-row,
+.dashboard-main .empty-state {
+  background: #fff;
+  border: 1px solid #eae7df;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px #0000000a;
+}
+
+.dashboard-main .household-status {
+  background: #1a3d2f;
+  border-radius: 20px;
+  animation: dashboard-enter var(--motion-card) var(--motion-spring) both;
+  transition: background-color var(--motion-card) var(--motion-standard);
+}
+.dashboard-main .household-status.caught-up { background-color: #2d5a43; }
+.dashboard-main .hero-copy h2 {
+  font-size: clamp(1.1rem, 4.1vw, 1.25rem);
+  animation: dashboard-fade var(--motion-card) var(--motion-standard) both;
+}
+.dashboard-main .hero-label { background: #101f1933; color: #daffee; }
+.dashboard-main .needs-attention .hero-label span { animation: dashboard-pulse 1.8s var(--motion-standard) 2; }
+.dashboard-main .caught-up .hero-seal { animation: dashboard-pop var(--motion-dialog) var(--motion-spring); }
+.dashboard-main :is(.hero-link, .section-link) svg { transition: transform var(--motion-micro) var(--motion-spring); }
+.dashboard-main :is(.hero-link, .section-link):is(:hover, :focus-visible) svg { transform: translateX(3px); }
+.dashboard-main .hero-link:is(:hover, :active) { color: #e2f8e9; }
+
+.dashboard-main .budget-top .tracker-icon { background: #f0f5f1; color: #244c3a; }
+.dashboard-main .budget-action { border-radius: 999px; background: #e8efe9; }
+.dashboard-main .budget-action:hover { background: #dce6de; }
+.dashboard-main .budget-amount { font-size: 1.5rem; }
+.dashboard-progress { height: 6px; border-radius: 999px; overflow: hidden; background: #eeebe1; }
+.dashboard-progress > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #244c3a;
+  transform-origin: left center;
+  animation: dashboard-progress-in 600ms var(--motion-spring);
+  transition: width 600ms var(--motion-spring);
+}
+
+.dashboard-card-slot { display: grid; grid-template-rows: 1fr; }
+.dashboard-card-content { min-width: 0; }
+.dashboard-main .utility-card {
+  padding: 14px;
+  transition: transform var(--motion-micro) var(--motion-spring), border-color var(--motion-micro) var(--motion-standard);
+}
+.dashboard-main .utility-card .row-content strong:not(.urgent-amount) { font-size: 1rem; }
+.dashboard-main .utility-card .urgency + span { line-height: 1.35; }
+.dashboard-main .utility-urgent { border-inline-start: 4px solid #e5a15b; }
+.dashboard-main .utility-urgent.is-overdue { border-inline-start-color: #e26d5c; }
+.dashboard-main .utility-urgent .primary { background: #1a3d2f; color: #fff; }
+.dashboard-main .utility-urgent .primary:hover { background: #143024; }
+.dashboard-main .quick-check { background: #f2f1ed; color: #45534b; }
+.dashboard-main .quick-check:hover { background: #d9eee0; color: #174530; }
+.dashboard-main :is(.budget-action, .utility-urgent .primary, .quick-check) {
+  transition: transform var(--motion-micro) var(--motion-spring), background-color var(--motion-micro) var(--motion-standard);
+}
+.dashboard-main :is(.budget-action, .utility-urgent .primary):active { transform: scale(.95); }
+.dashboard-main .quick-check:active { transform: scale(.9); }
+.dashboard-card-slot.settling :is(.utility-urgent .primary, .quick-check) {
+  border-radius: 999px;
+  background: #28624a;
+  color: #fff;
+  opacity: 1;
+  animation: dashboard-pop var(--motion-card) var(--motion-spring) both;
+}
+.dashboard-card-slot.settling .utility-urgent .primary {
+  position: relative;
+  background: transparent;
+  box-shadow: none;
+  animation: none;
+}
+.dashboard-card-slot.settling .utility-urgent .quick-action-label { opacity: 0; }
+.dashboard-card-slot.settling .utility-urgent .primary svg {
+  position: absolute;
+  box-sizing: content-box;
+  padding: 10px;
+  border-radius: 50%;
+  background: #28624a;
+  animation: dashboard-pop var(--motion-card) var(--motion-spring);
+}
+.dashboard-card-slot.settling .quick-check svg { animation: dashboard-spin var(--motion-card) var(--motion-spring); }
+.dashboard-card-slot.leaving { animation: dashboard-collapse var(--motion-card) var(--motion-spring) both; }
+.dashboard-card-slot.leaving .dashboard-card-content { min-height: 0; overflow: hidden; }
+.dashboard-card-slot.leaving .row-content > strong:first-child { text-decoration: line-through; }
+.dashboard-card-slot.restored:not(.settling) { animation: dashboard-enter var(--motion-card) var(--motion-spring) both; }
+
+.dashboard-main .activity-list { display: grid; gap: 8px; }
+.dashboard-main .activity-row { padding: 11px 13px; background: #fdfefc; }
+.dashboard-main .recent-log { width: fit-content; padding-block: 5px; color: #244c3a; font-weight: 700; text-decoration: underline; font-size: .78rem; }
+.dashboard-main .household-tip {
+  align-items: center;
+  background: #f5efe6;
+  color: #414d44;
+  animation: dashboard-fade var(--motion-card) var(--motion-standard) 200ms both;
+}
+.tip-bulb { flex: 0 0 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: #f4dfb9; }
+.dashboard-main .tip-bulb svg { margin: 0; color: #6a4420; }
+.tip-wobble { animation: dashboard-wobble var(--motion-dialog) var(--motion-standard); }
+.dashboard-main dialog[open] { animation: dashboard-dialog var(--motion-dialog) var(--motion-spring) both; }
+.undo-snackbar { animation: dashboard-dialog var(--motion-dialog) var(--motion-spring) both; }
+.undo-snackbar .undo-message { display: inline; }
+
+@media (hover: hover) and (pointer: fine) {
+  .dashboard-card-slot:not(.settling) .utility-card:hover { transform: translateY(-2px); border-color: #aebdb2; }
+  .dashboard-main .recent-log { opacity: 0; transition: opacity var(--motion-micro) var(--motion-standard); }
+  .dashboard-main .activity-row:is(:hover, :focus-within) .recent-log { opacity: 1; }
+}
+
+@media (max-width: 719px) {
+  .app-rail .motion-nav {
+    background: #fffffff2;
+    backdrop-filter: blur(12px);
+    border-top-color: #eae7df99;
+    --tab-position: 0;
+  }
+  .motion-nav:has(.nav-item:nth-child(2)[aria-current=page]) { --tab-position: 1; }
+  .motion-nav:has(.nav-item:nth-child(4)[aria-current=page]) { --tab-position: 3; }
+  .motion-nav:has(.nav-item:nth-child(5)[aria-current=page]) { --tab-position: 4; }
+  .app-rail .motion-nav::before {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    top: 11px;
+    left: calc(7px + (100% - 14px) * (.1 + var(--tab-position) * .2) - 23.5px);
+    width: 47px;
+    height: 30px;
+    border-radius: 999px;
+    background: #e8f0ea;
+    opacity: 0;
+    transition: left var(--motion-card) var(--motion-spring), opacity var(--motion-micro) var(--motion-standard);
+  }
+  .motion-nav:has(.nav-item[aria-current=page])::before { opacity: 1; }
+  .motion-nav .nav-item { position: relative; }
+  .motion-nav .nav-item[aria-current=page] .nav-icon { width: 47px; background: transparent; color: #1a3d2f; }
+  .motion-nav .nav-add .nav-icon {
+    width: 52px;
+    height: 52px;
+    margin-top: -19px;
+    background: #1a3d2f;
+    box-shadow: 0 4px 12px #1a3d2f40;
+    transition: transform 200ms var(--motion-spring);
+  }
+  .motion-nav .nav-add:active .nav-icon { transform: scale(.9) rotate(90deg); }
+}
+
+@media (max-width: 360px) {
+  .dashboard-main .utility-card { padding-inline: 8px; }
+}
+
+@keyframes dashboard-enter { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+@keyframes dashboard-fade { from { opacity: .35; } to { opacity: 1; } }
+@keyframes dashboard-dialog { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes dashboard-pop { 45% { transform: scale(1.1); box-shadow: 0 0 0 6px #8ac7a85e; } }
+@keyframes dashboard-pulse { 50% { box-shadow: 0 0 0 6px #bbecd32b; } }
+@keyframes dashboard-spin { from { transform: scale(.8); } to { transform: rotate(360deg) scale(1); } }
+@keyframes dashboard-collapse { 0% { grid-template-rows: 1fr; } 35% { opacity: .4; } 100% { grid-template-rows: 0fr; opacity: 0; } }
+@keyframes dashboard-wobble { 25% { transform: rotate(-15deg); } 75% { transform: rotate(15deg); } }
+@keyframes dashboard-progress-in { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-main *, .motion-nav *, .motion-nav::before, .undo-snackbar { transition: none !important; }
+  .dashboard-main .utility-card, .dashboard-main a svg, .motion-nav .nav-add .nav-icon { transform: none !important; }
+  .dashboard-main .needs-attention .hero-label span,
+  .dashboard-main .caught-up .hero-seal,
+  .dashboard-card-slot.settling :is(button, svg),
+  .dashboard-progress > span,
+  .tip-wobble { animation: none !important; }
+  .dashboard-main :is(.household-status, .household-tip, .restored, dialog[open]),
+  .dashboard-card-slot.leaving, .undo-snackbar { animation: dashboard-fade 100ms linear both; }
+  .dashboard-card-slot.leaving { animation-direction: reverse; }
+}
